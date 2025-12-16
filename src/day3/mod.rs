@@ -56,7 +56,7 @@ pub fn solve_p1() {
 }
 
 pub fn solve_p2() {
-    const LENGTH: i64 = 12;
+    const DIGIT_LENGTH: i64 = 12;
     let banks = read_data();
     let mut total = 0;
 
@@ -72,12 +72,15 @@ pub fn solve_p2() {
         let mut starting_index = 0 as i64;
 
         let mut numbers: Vec<i64> = Vec::new();
-        let mut current_digit = LENGTH;
+        let mut current_digit = 0;
 
-        while current_digit > 0 {
+        while current_digit < DIGIT_LENGTH {
+            current_digit += 1;
+
             let mut largest_value = 0 as i64;
-            let new_max_index = max_index - current_digit;
+            let new_max_index = max_index - (DIGIT_LENGTH - current_digit);
 
+            println!("digit {}, max_index {}, new_max {}, starting_index {}", current_digit, max_index, new_max_index, starting_index);
             for i in starting_index..new_max_index {
                 if largest_value < batteries[i as usize] {
                     largest_value = batteries[i as usize];
@@ -85,13 +88,15 @@ pub fn solve_p2() {
                 }
             }
 
-            current_digit -= 1;
             numbers.push(largest_value);
         }
 
         let value = concat_single_digits(&numbers);       
+        println!("{}", value);
+
         total += value; 
     }
 
     println!("{}", total);
 }
+
